@@ -1,0 +1,15 @@
+services:
+  geoforge:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GEOFORGE_DATA_DIR: /srv/geoforge/data
+      GEOFORGE_DB: /srv/geoforge/catalog.sqlite3
+    volumes:
+      - geoforge_data:/srv/geoforge/data
+      - geoforge_catalog:/srv/geoforge/catalog
+    restart: unless-stopped
+volumes:
+  geoforge_data:
+  geoforge_catalog:
